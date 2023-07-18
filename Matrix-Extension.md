@@ -1,8 +1,11 @@
 The matrix instruction extension is largely borrowed from [Gemmini Project](https://github.com/ucb-bar/gemmini) with mild revisions. The big difference is that our extension assumes a fixed size of matrix and vector product (MVP). The matrix size is fixed 128x128, and the vector size is 1x128. 'C = A * B' where C is <1 x 128>, A is an activation vector <1 x 128>, and B is a stationary weight matrix <128 x 128>. Moreover, we have the following assumption:
 
-SEW = 32b
+SEW = 32b 
+
 4 matrix registers: (ms0 - ms3)
+
 32 vector registers: (vs0 - vs31)
+
 
 Each MVP operation can consist of two consecutive instructions (preload followed by compute) or a combined instruction (preload and compute). 
 
