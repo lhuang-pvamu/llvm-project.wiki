@@ -1,4 +1,8 @@
-The matrix instruction extension is largely borrowed from [Gemmini Project](https://github.com/ucb-bar/gemmini) with mild revisions. The big difference is that our extension assumes a fixed size of matrix and vector product (MVP). The matrix size is fixed 128x128 and the vector size is 1x128. 'C = A * B' where C is <1 x 128>, A is an activation vector <1 x 128>, and B is a stationary weight matrix <128 x 128>.
+The matrix instruction extension is largely borrowed from [Gemmini Project](https://github.com/ucb-bar/gemmini) with mild revisions. The big difference is that our extension assumes a fixed size of matrix and vector product (MVP). The matrix size is fixed 128x128, and the vector size is 1x128. 'C = A * B' where C is <1 x 128>, A is an activation vector <1 x 128>, and B is a stationary weight matrix <128 x 128>. Moreover, we have the following assumption:
+
+SEW = 32b
+4 matrix registers: (ms0 - ms3)
+32 vector registers: (vs0 - vs31)
 
 Each MVP operation can consist of two consecutive instructions (preload followed by compute) or a combined instruction (preload and compute). 
 
@@ -6,16 +10,16 @@ Example:
 
 ```
 //// OS MVP example ////
-// rs3 = OutputC (vector)
+// rd = OutputC (vector)
 // rs1 = InputA (vector)
-// rs2 = InputB (matrix)
-// matmul InputA InputB OutputC
+// ms0 = InputB (matrix)
+// MVP OutputC = InputA * InputB 
 // Two consecutive instructions
-1. mvp.preload $rs1 $rs2
-2. mvp.compute $rs3
+1. mvp.preload $rs1 $ms0
+2. mvp.compute $rd
 
-or a single instruction saving the result to $rs3
-1. mvp.compute $rs3 $rs1 $rs2
+or a single instruction saving the result to $rd
+1. mvp.compute $rs1 $ms0 $rd
 
 ```
 
