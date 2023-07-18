@@ -1,4 +1,25 @@
-1. Matrix Multiplication:
+The matrix instruction extension is largely borrowed from [Gemmini Project](https://github.com/ucb-bar/gemmini) with mild revisions. The big difference is that our extension assumes a fixed size of matrix and vector product (MVP). The matrix size is fixed 128x128 and the vector size is 1x128. 'C = A * B' where C is <1 x 128>, A is an activation vector <1 x 128>, and B is a stationary weight matrix <128 x 128>.
+
+Each MVP operation can consist of two consecutive instructions (preload followed by compute) or a combined instruction (preload and compute). 
+
+Example: 
+
+```
+//// OS MVP example ////
+// rs3 = OutputC (vector)
+// rs1 = InputA (vector)
+// rs2 = InputB (matrix)
+// matmul InputA InputB OutputC
+// Two consecutive instructions
+1. mvp.preload $rs1 $rs2
+2. mvp.compute $rs3
+
+or a single instruction saving the result to $rs3
+1. mvp.compute $rs3 $rs1 $rs2
+
+```
+
+1. Matrix and Vector Product (MVP):
 
 ```
 31:25 = func7
