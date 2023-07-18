@@ -1,6 +1,6 @@
 1. Matrix Multiplication:
 
-``
+```
 31:25 = func7
 24:20 = rs2
 19:15 = rs1
@@ -15,6 +15,6 @@ func7 =
               0x4 = Set matrix (load from rs1, set matrix)
  
 opcode = 0001011
-``
+```
 
 `Test `
