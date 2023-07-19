@@ -2,7 +2,6 @@ The matrix instruction extension is largely borrowed from [Gemmini Project](http
 
 * SEW = 32b 
 
-* 4 matrix registers: (ms0 - ms3)
 
 * 32 vector registers: (vs0 - vs31)
 
@@ -15,14 +14,14 @@ Example:
 //// OS MVP example ////
 // rd = OutputC (vector)
 // rs1 = InputA (vector)
-// ms0 = InputB (matrix)
+// rs2 = InputB (matrix)
 // MVP OutputC = InputA * InputB 
 // Two consecutive instructions
-1. mvp.preload $rs1 $ms0
+1. mvp.preload $rs1 $rs2
 2. mvp.compute $rd
 
 or a single instruction saving the result to $rd
-1. mvp.compute $rs1 $ms0 $rd
+1. mvp.compute $rs1 $rs2 $rd
 
 ```
 
