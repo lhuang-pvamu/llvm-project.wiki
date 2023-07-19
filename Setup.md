@@ -77,3 +77,10 @@ clang hello.c -o hello
 
 If you see "Hello RISCV!", you are done.
 
+You may save the qemu command in a new environment variable to shortcut the command: 
+```
+export QEMU_BIN="~/riscv/qemu/linux/RISCV/qemu-riscv64 -cpu rv64 -L ~/riscv/toolchain/clang/linux/RISCV/sysroot/"
+
+$QEMU_BIN ./hello
+```
+
