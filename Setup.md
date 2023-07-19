@@ -47,10 +47,10 @@ cd _build
 cmake -S ../llvm -G Ninja -DCMAKE_INSTALL_PREFIX="../../_install" \ 
 -DCMAKE_BUILD_TYPE=Debug  -DLLVM_ENABLE_PROJECTS=clang \
 -DBUILD_SHARED_LIBS=True -DLLVM_OPTIMIZED_TABLEGEN=ON \
- -DLLVM_BUILD_TESTS=False \ 
+-DLLVM_BUILD_TESTS=False \ 
 -DDEFAULT_SYSROOT="../../_install/riscv64-unknown-elf" \ 
 -DGCC_INSTALL_PREFIX="../../_install \
- -DLLVM_ENABLE_PROJECTS="clang;lld" \ 
+-DLLVM_ENABLE_PROJECTS="clang;lld" \ 
 -DLLVM_DEFAULT_TARGET_TRIPLE="riscv64-unknown-elf" \
 -DLLVM_TARGETS_TO_BUILD="RISCV"
 
@@ -69,7 +69,7 @@ int main(){
 }
 END
 
-clang hello.c -o hello
+clang --sysroot={your_riscv_toolchain_dir}/riscv64-unknown-elf --gcc-toolchain={your_riscv_toolchain_dir} --target=riscv64 -march=rv64gcv hello.c -o hello
 
 ~/riscv/qemu/linux/RISCV/qemu-riscv64 -cpu rv64 -L ~/riscv/toolchain/clang/linux/RISCV/sysroot/ ./hello
 
