@@ -21,7 +21,7 @@ Example:
 2. mvp.compute $rd
 
 or a single instruction saving the result to $rd
-1. mvp.compute $rs1 $rs2 $rd
+1. mvp.compute $rd $rs1 $rs2
 
 ```
 
